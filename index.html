@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea · 한국 — Land of the Morning Calm</title>
+<style>
+  :root{
+    --sky1:#f7ede6; --sky2:#f3dcd6; --sky3:#dfe3ee;
+    --ink:#4a4f5c; --soft:#7b8190;
+    --m1:#c9d3df; --m2:#b4c3d1; --m3:#9fb3c2; --m4:#8aa39f;
+    --petal:#f4c9d0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Noto Serif KR","Iowan Old Style",Georgia,serif;
+    color:var(--ink); overflow:hidden;
+    background:linear-gradient(180deg,var(--sky3) 0%,var(--sky2) 55%,var(--sky1) 100%);
+  }
+  .scene{position:fixed;inset:0}
+  /* sun */
+  .sun{
+    position:absolute;left:50%;top:30%;width:min(34vw,300px);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,#fff6ee 0%,#fbe3d6 55%,rgba(251,227,214,0) 72%);
+    animation:breathe 9s ease-in-out infinite;
+  }
+  @keyframes breathe{50%{transform:translate(-50%,-50%) scale(1.07);opacity:.85}}
+  /* mountains */
+  .layer{position:absolute;left:-5%;width:110%;bottom:0}
+  .layer svg{display:block;width:100%;height:34vh}
+  .l1{bottom:30%;animation:drift 40s ease-in-out infinite alternate}
+  .l2{bottom:22%;animation:drift 32s ease-in-out infinite alternate-reverse}
+  .l3{bottom:12%;animation:drift 26s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+  /* mist */
+  .mist{position:absolute;left:0;width:200%;height:15vh;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent 40%,rgba(255,255,255,.45),transparent 80%,rgba(255,255,255,.5),transparent);
+    filter:blur(18px);animation:mist 60s linear infinite}
+  .mist.a{bottom:26%}.mist.b{bottom:15%;animation-duration:85s;animation-direction:reverse;opacity:.8}
+  @keyframes mist{to{transform:translateX(-50%)}}
+  /* ground + hanok + pine */
+  .ground{position:absolute;left:0;right:0;bottom:0;height:15vh;
+    background:linear-gradient(180deg,#8fa89d,#6f8a80)}
+  .hanok{position:absolute;left:50%;bottom:11%;width:min(46vw,380px,52vh);transform:translateX(-50%)}
+  .pine{position:absolute;bottom:12%;right:8%;width:min(18vw,150px,24vh);transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+  .pine.two{right:auto;left:7%;width:min(13vw,110px,17vh);animation-delay:-3s;opacity:.85}
+  @keyframes sway{50%{transform:rotate(1.8deg)}}
+  .window{animation:glow 5s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.55}}
+  /* lanterns */
+  .lantern{position:absolute;bottom:-40px;width:18px;height:24px;border-radius:9px 9px 7px 7px;
+    background:radial-gradient(circle at 50% 60%,#ffe9c9,#f6c9a0);
+    box-shadow:0 0 18px 6px rgba(255,220,180,.55);opacity:0;
+    animation:rise linear infinite}
+  @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}90%{opacity:.7}
+    100%{transform:translate(30px,-90vh);opacity:0}}
+  /* petals */
+  .petal{position:absolute;top:-20px;width:11px;height:9px;background:var(--petal);
+    border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{
+    0%{transform:translate(0,0) rotate(0)}
+    50%{transform:translate(40px,55vh) rotate(180deg)}
+    100%{transform:translate(-20px,105vh) rotate(360deg)}}
+  /* text */
+  .content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    padding-top:5vh;text-align:center;pointer-events:none}
+  .kicker{font-size:.8rem;letter-spacing:.5em;text-transform:uppercase;color:var(--soft);
+    opacity:0;animation:fadeUp 2s .3s forwards}
+  h1{font-weight:400;font-size:clamp(2.2rem,min(8vw,12vh),5.2rem);letter-spacing:.18em;margin-top:.5rem;
+    opacity:0;animation:fadeUp 2.2s .8s forwards}
+  h1 span{display:block;font-size:.34em;letter-spacing:.6em;color:var(--soft);margin-top:.4em}
+  .tag{margin-top:1.1rem;font-style:italic;color:var(--soft);font-size:1.05rem;
+    opacity:0;animation:fadeUp 2.2s 1.6s forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .facts{position:absolute;bottom:2.5vh;left:0;right:0;display:flex;justify-content:center;gap:clamp(1rem,4vw,3.5rem);
+    flex-wrap:wrap;padding:0 1rem;opacity:0;animation:fadeUp 2.2s 2.4s forwards}
+  .fact{text-shadow:0 1px 6px rgba(40,60,55,.45);font-size:.78rem;letter-spacing:.12em;color:#fff;text-align:center;line-height:1.5}
+  .fact b{display:block;font-weight:400;font-size:1.05rem;letter-spacing:.2em}
+  @media (max-height:640px){.tag{font-size:.9rem;margin-top:.6rem}.kicker{font-size:.7rem}.fact{font-size:.7rem}.fact b{font-size:.9rem}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="sun"></div>
+
+  <div class="layer l1"><svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 300V190Q120 110 230 170T440 120T650 175T860 105T1060 165T1200 130V300Z" fill="var(--m1)" opacity=".75"/></svg></div>
+  <div class="layer l2"><svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 300V200Q150 100 300 180T560 130T800 190T1030 120T1200 170V300Z" fill="var(--m2)" opacity=".85"/></svg></div>
+  <div class="mist a"></div>
+  <div class="layer l3"><svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <path d="M0 300V210Q130 150 280 200T540 160T780 210T1000 150T1200 195V300Z" fill="var(--m3)"/></svg></div>
+  <div class="mist b"></div>
+
+  <div class="ground"></div>
+
+  <!-- pines -->
+  <svg class="pine two" viewBox="0 0 120 200"><rect x="56" y="120" width="8" height="80" fill="#6f7f76"/>
+    <ellipse cx="60" cy="60" rx="46" ry="22" fill="#7f968b"/><ellipse cx="60" cy="95" rx="36" ry="18" fill="#8aa196"/></svg>
+  <svg class="pine" viewBox="0 0 120 200"><rect x="56" y="120" width="8" height="80" fill="#6a7b72"/>
+    <ellipse cx="55" cy="55" rx="50" ry="24" fill="#7a9186"/><ellipse cx="68" cy="95" rx="40" ry="19" fill="#86a092"/></svg>
+
+  <!-- hanok -->
+  <svg class="hanok" viewBox="0 0 400 220">
+    <rect x="70" y="120" width="260" height="80" fill="#efe6dc"/>
+    <rect x="70" y="120" width="260" height="8" fill="#9b8575"/>
+    <g fill="#9b8575"><rect x="70" y="128" width="8" height="72"/><rect x="146" y="128" width="6" height="72"/>
+      <rect x="248" y="128" width="6" height="72"/><rect x="322" y="128" width="8" height="72"/></g>
+    <g class="window" fill="#f9dcb8" stroke="#b7a18f" stroke-width="2">
+      <rect x="86" y="140" width="52" height="52"/><rect x="160" y="140" width="76" height="52"/><rect x="262" y="140" width="52" height="52"/></g>
+    <!-- curved roof -->
+    <path d="M10 118 Q60 118 90 98 Q200 40 310 98 Q340 118 390 118 Q340 124 318 124 L82 124 Q60 124 10 118Z" fill="#6f7a8a"/>
+    <path d="M10 118 Q60 118 90 98 Q200 40 310 98 Q340 118 390 118" fill="none" stroke="#5a6574" stroke-width="3"/>
+    <rect x="60" y="200" width="280" height="10" fill="#b7aaa0"/>
+  </svg>
+
+  <div class="content">
+    <div class="kicker">Land of the Morning Calm</div>
+    <h1>Korea<span>한 국</span></h1>
+    <div class="tag">Where mountains meet the mist, and every season arrives softly.</div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>Seoul</b>Capital city</div>
+    <div class="fact"><b>한글</b>Hangul alphabet</div>
+    <div class="fact"><b>사계절</b>Four seasons</div>
+    <div class="fact"><b>차</b>Tea &amp; quiet</div>
+  </div>
+</div>
+
+<script>
+  const scene=document.querySelector('.scene');
+  for(let i=0;i<26;i++){
+    const p=document.createElement('div');p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(9+Math.random()*9)+'s';
+    p.style.animationDelay=(-Math.random()*18)+'s';
+    p.style.transform='scale('+(0.7+Math.random()*0.8)+')';
+    scene.appendChild(p);
+  }
+  for(let i=0;i<7;i++){
+    const l=document.createElement('div');l.className='lantern';
+    l.style.left=(8+Math.random()*84)+'vw';
+    l.style.animationDuration=(18+Math.random()*14)+'s';
+    l.style.animationDelay=(-Math.random()*25)+'s';
+    scene.appendChild(l);
+  }
+</script>
+</body>
+</html>
